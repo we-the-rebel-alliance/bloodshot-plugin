@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Example plugin icon">
-  <rect width="128" height="128" rx="28" fill="#1f2937"/>
-  <path d="M36 40h56v10H36zM36 60h56v10H36zM36 80h36v10H36z" fill="#f9fafb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Bloodshot plugin icon">
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="#17181e"/>
+  <circle cx="128" cy="128" r="87" fill="#ef444f"/>
+  <circle cx="128" cy="128" r="62" fill="#17181e"/>
+  <path d="M111 90L169 128L111 166Z" fill="#fff3df"/>
+  <path d="M54 77H77V54M179 54V77H202M54 179H77V202M179 202V179H202" fill="none" stroke="#fff3df" stroke-width="10"/>
 </svg>

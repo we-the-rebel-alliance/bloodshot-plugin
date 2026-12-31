@@ -64,7 +64,7 @@ Bloodshot brings the [Anomaly film studio](https://github.com/anomalyco/bloodsho
 [Install the native runtime](docs/getting-started/installation.md) first. Then add the plugin:
 
 ```sh
-opencode plugin add github:we-the-rebel-alliance/bloodshot-plugin#v0.0.1
+opencode plugin add github:we-the-rebel-alliance/bloodshot-plugin#v0.0.2
 ```
 
 Open a folder with `take.mp4` and ask: “Check Bloodshot, inspect take.mp4 and make a six-frame contact sheet called picks.png.”

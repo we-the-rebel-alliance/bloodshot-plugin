@@ -160,6 +160,17 @@ test("the errors page says what the generated errors table says", () => {
   assert.equal(page.size, table.size, "docs/reference/errors.md names a code the contract's table does not")
 })
 
+test("the release caller permits every nested job, including the optional Actions reader", () => {
+  const workflow = parse(read(".github/workflows/release.yml"))
+  assert.deepEqual(workflow.on, { push: { tags: ["v*"] } })
+  assert.deepEqual(workflow.permissions, { contents: "read" })
+  const release = workflow.jobs.release
+  assert.match(release.uses, /^we-the-rebel-alliance\/\.github\/\.github\/workflows\/reusable-plugin-release\.yml@[a-f0-9]{40}$/)
+  assert.ok(read("docs/development/release.md").includes(release.uses.split("/").at(-1)))
+  assert.deepEqual(release.permissions, { actions: "read", contents: "write" })
+  assert.deepEqual(release.with, { runner: "boxd-public" })
+})
+
 test("the Pages caller grants the shared checkout read access and only the publication rights it needs", () => {
   const file = new URL("../../.github/workflows/docs.yml", import.meta.url)
   const workflow = parse(readFileSync(file, "utf8")) as {

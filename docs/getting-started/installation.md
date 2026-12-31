@@ -7,7 +7,7 @@ Use the official standalone Bloodshot **0.1.1** release. The plugin checks its e
 On Ubuntu 24.04 with the desktop media libraries, Python 3, OpenSSL 3, curl and dpkg, run the installer from a checkout. It downloads the pinned archives, verifies them and installs in a new private directory. No root privileges or compiler are needed.
 
 ```sh
-git clone --branch v0.0.1 --depth 1 https://github.com/we-the-rebel-alliance/bloodshot-plugin
+git clone --branch v0.0.2 --depth 1 https://github.com/we-the-rebel-alliance/bloodshot-plugin
 cd bloodshot-plugin
 python3 scripts/install-linux.py
 ```
@@ -23,7 +23,7 @@ Install the signed [standalone release](https://github.com/anomalyco/bloodshot/r
 ## Add the plugin
 
 ```sh
-opencode plugin add github:we-the-rebel-alliance/bloodshot-plugin#v0.0.1
+opencode plugin add github:we-the-rebel-alliance/bloodshot-plugin#v0.0.2
 ```
 
 Reload OpenCode. Ask for Bloodshot status. Confirm `state: "ready"` before the [quick start](quick-start.md). See [configuration](../configuration.md) to use custom paths. No automatic download, update or sign-in runs at activation.

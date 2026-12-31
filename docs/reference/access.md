@@ -1,27 +1,7 @@
-# Access
+# Access and limits
 
-`access` is the plugin's ceiling. It has three levels, and the default is `all`.
+`all` is the default. The person's OpenCode rules apply to each method. `ask-changes` requests permission for each file creation. `read-only` denies `project`, `render` and `sheet` while allowing their previews. Explicit asks and denials still apply. A signed host grant must cover the action and stored plan. A refused save leaves the destination untouched.
 
-| Level | Runs a read | Runs a write |
-|---|---|---|
-| `all` | yes | yes |
-| `ask-changes` | yes | asks the person first |
-| `read-only` | yes | no |
+Use visible workspace-relative names of up to 220 characters. Parent folders must exist. Avoid symlinks, URLs, absolute paths and dot paths. A project may refer to a sibling folder through a relative media path that stays inside the workspace. Each job accepts up to 1 GiB of unique files. JSON input is limited to 64 KiB. Publication checks a 1 GiB file limit. Keep additional free space for working copies, rendering and staging.
 
-Under `all`, the default, every method that is not denied evaluates to `allow` and runs without a forced prompt. Under
-`ask-changes`, mutating methods force a fresh ask with `metadata.required: true` and no `save`; under `read-only`,
-mutating methods are denied. Every read runs at all three levels. A manifest `effect: "deny"` turns a method off at every
-level, and explicit OpenCode `ask` and `deny` rules always apply. Example has one write, `send_message`, and its action
-declares `effects: ["notify"]`. OpenCode 2.6.7 is the supported target; an untested release starts and reports untested status, and `allowUntestedHost` is ignored.
-
-## How the write asks
-
-A write is a planning read and a commit. `plan_send` previews `output`, `reaches`, `changes`, `cost` and `trust`.
-`send_message` receives that stored plan as `call.plan` and writes only what the preview showed. Under `ask-changes` the
-person confirms the plan with a fresh ask; under `all` the commit runs without a forced prompt unless an OpenCode rule
-asks; under `read-only` the call is refused.
-
-## Permissions
-
-The plugin declares no OpenCode scope of its own. The vendor's MCP OAuth scopes are the provider's, and `probe` reports
-the scopes the sign-in holds, so a person can tell a read-only sign-in from a wider one.
+Timeline limits: 16 clips and sources, 216000 frames, even dimensions from 16 by 16 to 3840 by 2160. Video inputs need a leading `ftyp` box. Sheets accept up to 32 tiles, 1 to 8 columns and 64 to 1024 pixels per tile. The number of columns cannot exceed the number of tiles. The child process has a 2 MiB combined report limit and a configurable timeout per invocation.

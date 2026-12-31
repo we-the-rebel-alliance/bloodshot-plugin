@@ -1,30 +1,13 @@
 # Configuration
 
-The options and their defaults, generated from `capabilities.options`.
+Set `binaryPath` and `mediaBinDir` only to trusted absolute paths. The executable lookup uses `binaryPath`, `BLOODSHOT_BIN`, the managed runtime, `~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin` and `/usr/bin`, in order. The media pair defaults to the directory beside the selected CLI, then the standard locations. See [access](reference/access.md).
 
 <!-- generated:configuration -->
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `access` | `all` \| `ask-changes` \| `read-only` | `"all"` | How much the plugin's methods may do. |
-| `accounts` | object | none | One profile per account alias. |
+| `access` | `all` \| `ask-changes` \| `read-only` | `"all"` | How much the plugin methods may do: under all every non-denied method runs under your rules, ask-changes asks before changes, and read-only allows reads only. |
 | `allowUntestedHost` | boolean | `false` | Accepted and has no effect. The plugin starts on other OpenCode versions, and status reports them as untested. |
+| `binaryPath` | string | none | Absolute path to the stable Bloodshot 0.1.1 executable. Defaults to BLOODSHOT_BIN, the local runtime, or a standard installation. |
+| `timeoutMs` | integer | `120000` | Time limit in milliseconds for each local child process. |
+| `mediaBinDir` | string | none | Absolute directory containing FFmpeg 8 and ffprobe with libx264. Defaults to the local runtime or a standard installation. |
 <!-- /generated:configuration -->
-
-## Configure two accounts
-
-```json
-{
-  "access": "ask-changes",
-  "accounts": {
-    "work": { "region": "eu" },
-    "personal": { "region": "us" }
-  },
-  "allowUntestedHost": false
-}
-```
-
-- `access` is the ceiling. `all` runs every method without a forced prompt, `ask-changes` forces a fresh ask before a non-read and `read-only` refuses one. Manifest `effect: "deny"` and explicit OpenCode ask and deny rules always apply.
-- `accounts` is one profile per alias. A profile's `region` is a placeholder the fake provider ignores; a real plugin
-  declares the fields its vendor needs.
-- `allowUntestedHost` is accepted and has no effect. The plugin starts on other OpenCode versions, and `status` reports
-  them as untested.

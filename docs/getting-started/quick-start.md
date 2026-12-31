@@ -1,61 +1,15 @@
 # Quick start
 
-This page starts once the plugin is installed; [installation](installation.md) has the command. The provider is a fake,
-so nothing signs in and no network call leaves the machine.
+Open a workspace containing `take.mp4`. Ask: “Inspect take.mp4 and make a contact sheet with six labelled frames in picks.png.” The agent should first call `status` and `media`. Check that the input really is video and has at least six pictures.
 
-## 1. Add an alias
-
-`opencode.json` holds one profile per account alias. With no profile the plugin serves `default`, and OpenCode registers
-the MCP server named `example`.
-
-```json
-{
-  "accounts": {
-    "work": { "region": "eu" },
-    "personal": { "region": "us" }
-  }
-}
+```js
+await tools.bloodshot.status({})
+await tools.bloodshot.media({ files: ["take.mp4"] })
+const plan = await tools.bloodshot.plan_sheet({
+  files: ["take.mp4"], count: 6, columns: 3, output: "picks.png"
+})
 ```
 
-A profile's fields are the vendor's. The fake provider ignores `region`; it is there to show where a real plugin's
-per-account settings go. With two aliases configured, a call that takes an account must name one, or it is refused with
-`ACCOUNT_REQUIRED`.
+Read `plan.changes`. When the request and permissions allow the save, pass `plan.planId` to `tools.bloodshot.sheet({planId: plan.planId})` in the same session. Open the saved PNG. A second export needs another path.
 
-## 2. Ask for status
-
-Start OpenCode and ask the agent for the plugin's `status`. It names the version, the OpenCode host, one entry per alias
-and the one next step. It needs no account and reads no content.
-
-## 3. Read a page
-
-Ask for `list_channels` for `work`, confirm one of the channels it lists, then ask for `events_list` with that account
-and `source: "messages"`:
-
-```json
-{
-  "source": "messages",
-  "account": "work",
-  "limit": 20
-}
-```
-
-The answer holds the page's `events`, oldest first, a `cursor` and `more`. Pass the `cursor` back to read what follows
-it. A cursor belongs to the account that issued it: `work`'s cursor under `personal` is `CURSOR_INVALID`.
-
-## 4. Read what comes next
-
-Ask for `probe` to see the owner and the scopes the sign-in holds. Ask for `list_channels` again when a person confirms
-another channel. The [read messages guide](../guides/read-messages.md) has the whole recipe, and
-[capabilities](../capabilities.md) lists every method.
-
-## 5. Send one message
-
-Ask for `plan_send` with `account`, a channel id from `list_channels`, and the text:
-
-```json
-{ "account": "work", "channel": "C2", "text": "The rollout plan is ready for your review." }
-```
-
-The answer is a plan: it posts nothing, and it names the exact words, the channel they reach and the `planId` that
-commits them. Ask for `send_message` with only that plan id. The [send a message guide](../guides/send-a-message.md) has
-the whole recipe, including what each refusal means.
+Continue with [an editable cut](../guides/editing.md).

@@ -1,0 +1,41 @@
+# bloodshot-plugin
+
+> Local film editing, rendering and quality checks with Bloodshot 0.1.1 for OpenCode: inspect workspace footage, track motion, cut local MP4 and MOV clips into editable JSON timelines, render stills or H.264, make contact sheets and check frames and WAV audio.
+
+## Core repository files
+
+- [AGENTS.md](https://github.com/we-the-rebel-alliance/bloodshot-plugin/blob/master/AGENTS.md): repository rules, layout, suites and verification commands for agents.
+- [README.md](https://github.com/we-the-rebel-alliance/bloodshot-plugin/blob/master/README.md): contract summary, installation, capabilities, errors and documentation index.
+- [CONTRIBUTING.md](https://github.com/we-the-rebel-alliance/bloodshot-plugin/blob/master/CONTRIBUTING.md): prerequisites, change rules and pull request checks.
+- [LICENSE](https://github.com/we-the-rebel-alliance/bloodshot-plugin/blob/master/LICENSE): MIT licence text.
+- [NOTICE](https://github.com/we-the-rebel-alliance/bloodshot-plugin/blob/master/NOTICE): bundled packages and third-party notices.
+
+## Getting started
+
+- [Overview](./): what Bloodshot does, who it serves and where to start.
+- [Installation](getting-started/installation/): install the pinned Bloodshot 0.1.1 runtime and FFmpeg 8 assets, then add the plugin.
+- [Quick start](getting-started/quick-start/): inspect a clip and preview a labelled contact sheet before committing the save.
+
+## Guides
+
+- [Cut and review a sequence](guides/editing/): place two trims in an editable JSON timeline, check the join, compare cuts and render stills or H.264.
+- [Check picture and sound](guides/quality/): inspect picture statistics, compare references, make contact sheets and screen frames and WAV audio.
+
+## Reference
+
+- [Contract](reference/contract/): wire version 2, read shapes, three preview and commit pairs, plans, receipts and untrusted reports.
+- [Capabilities](capabilities/): the fifteen methods generated from the manifest, including sources, actions and bus events.
+- [Configuration](configuration/): trusted absolute binary paths, media tools, access levels and the untested host override.
+- [Accounts](accounts/): the local runtime needs no accounts or sign-in.
+- [Automations](automations/): no published event sources; preview and commit in a host integration.
+- [Access and limits](reference/access/): workspace path rules, file and timeline caps, sheet layout bounds and process output limits.
+- [Native assets](reference/native-assets/): pinned Bloodshot 0.1.1, FFmpeg 8.1 build, Ubuntu library digests and separate installations.
+- [Errors](reference/errors/): error codes and first checks for invalid input, stale plans and unavailable codecs.
+- [Security](security/): private copies, fixed command arguments, hash rechecks, atomic hard-link publication and trust boundaries.
+
+## Development
+
+- [Architecture](architecture/): source layout, host contract boundary, path confinement, timeline grammar and process runner.
+- [Testing](development/testing/): unit, conformance, host and native suites, fixture recording and native runtime checks.
+- [CI](development/ci/): check, install, docs, actionlint, repository standards, brand jobs and the aggregate ci gate.
+- [Release](development/release/): version bump, build, annotated tag, pinned reusable-plugin-release workflow and published assets.

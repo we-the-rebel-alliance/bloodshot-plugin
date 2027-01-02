@@ -171,6 +171,22 @@ test("the release caller permits every nested job, including the optional Action
   assert.deepEqual(release.with, { runner: "boxd-public" })
 })
 
+test("the repository check caller uses the pinned v2 workflow and enables site and llms checks", () => {
+  const workflow = parse(read(".github/workflows/ci.yml"))
+  const job = workflow.jobs["repo-check"]
+  assert.equal(
+    job.uses,
+    "we-the-rebel-alliance/.github/.github/workflows/reusable-repository-check-v2.yml@1d5cdcc4ce63e6419b3a53ed2f0ce13aa1f173d1",
+  )
+  assert.deepEqual(job.with, {
+    runner: "boxd-public",
+    kind: "plugin",
+    scripts_ref: "1d5cdcc4ce63e6419b3a53ed2f0ce13aa1f173d1",
+    check_site_assets: true,
+    check_llms: true,
+  })
+})
+
 test("the Pages caller grants the shared checkout read access and only the publication rights it needs", () => {
   const file = new URL("../../.github/workflows/docs.yml", import.meta.url)
   const workflow = parse(readFileSync(file, "utf8")) as {
